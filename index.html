@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1a1f2e">
+    <title>MediIntegrate - Hospital Appointment App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="mobile-container">
+            <div class="app-header">
+                <div class="app-logo">
+                    <i class="fas fa-hospital"></i>
+                    <span>MediIntegrate</span>
+                </div>
+                <div id="userInfo" style="display: none;">
+                    <span id="userName" style="margin-right: 10px;">Hello, User</span>
+                    <button class="btn btn-outline" style="padding: 8px 15px; min-height: auto;" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <div class="voice-trigger" onclick="startVoiceCommand()">
+                    <i class="fas fa-microphone"></i>
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- Splash Screen -->
+                <div id="splashScreen" class="screen active">
+                    <div class="splash-content">
+                        <div class="splash-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h1>MediIntegrate</h1>
+                        <p class="splash-subtitle">Easy Appointments for Everyone</p>
+                        <button class="btn btn-large" onclick="showScreen('loginScreen')">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="showScreen('signupScreen')">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login Page -->
+                <div id="loginScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('splashScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="form-container">
+                        <h2>Login to Your Account</h2>
+                        <div class="form-group">
+                            <label>Email / Phone</label>
+                            <input type="text" id="loginEmail" class="input-field" placeholder="Enter your email or phone" autocomplete="email">
+                            <i class="fas fa-envelope input-icon"></i>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" class="input-field" placeholder="Enter your password" autocomplete="current-password">
+                            <i class="fas fa-lock input-icon"></i>
+                        </div>
+                        
+                        <button class="btn btn-large" onclick="login()">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        
+                        <div class="forgot-password">
+                            <a href="#" onclick="showNotification('Password reset link sent to your email', 'success'); return false;">Forgot password?</a>
+                        </div>
+                        
+                        <div class="divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button class="social-btn" onclick="socialLogin('google')">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button class="social-btn" onclick="socialLogin('facebook')">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </button>
+                        </div>
+                        
+                        <button class="btn btn-secondary btn-large" onclick="showScreen('signupScreen')">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                        
+                        <button class="btn btn-outline btn-large" onclick="startVoiceLogin()">
+                            <i class="fas fa-microphone"></i> Login with Voice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Signup Page -->
+                <div id="signupScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('splashScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="form-container">
+                        <h2>Create Your Account</h2>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="signupName" class="input-field" placeholder="Enter your full name" autocomplete="name">
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="signupPhone" class="input-field" placeholder="Enter your phone number" autocomplete="tel">
+                            <i class="fas fa-phone input-icon"></i>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="signupEmail" class="input-field" placeholder="Enter your email" autocomplete="email">
+                            <i class="fas fa-envelope input-icon"></i>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="signupPassword" class="input-field" placeholder="Create a password" autocomplete="new-password">
+                            <i class="fas fa-lock input-icon"></i>
+                        </div>
+                        
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="terms">
+                            <label for="terms">I agree to the Terms of Service and Privacy Policy</label>
+                        </div>
+                        
+                        <button class="btn btn-large" onclick="signup()">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                        
+                        <div class="divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button class="social-btn" onclick="socialLogin('google')">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button class="social-btn" onclick="socialLogin('facebook')">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </button>
+                        </div>
+                        
+                        <button class="btn btn-outline btn-large" onclick="startVoiceSignup()">
+                            <i class="fas fa-microphone"></i> Sign Up with Voice
+                        </button>
+                        
+                        <div class="login-link">
+                            <span>Already have an account? </span>
+                            <a href="#" onclick="showScreen('loginScreen'); return false;">Login</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home / Dashboard -->
+                <div id="homeScreen" class="screen">
+                    <div class="home-content">
+                        <h2 id="welcomeMessage">Hello, User 👋</h2>
+                        <div class="action-grid">
+                            <button class="btn" onclick="startBooking()">
+                                <i class="fas fa-calendar-plus"></i> Book
+                            </button>
+                            <button class="btn btn-secondary" onclick="showScreen('bookingsScreen')">
+                                <i class="fas fa-calendar-check"></i> My Bookings
+                            </button>
+                            <button class="btn btn-success" onclick="showScreen('settingsScreen')">
+                                <i class="fas fa-user-cog"></i> Settings
+                            </button>
+                            <button class="btn" onclick="showHelp()">
+                                <i class="fas fa-headset"></i> Help
+                            </button>
+                        </div>
+                        <div class="appointments-section">
+                            <h3>Upcoming Appointments</h3>
+                            <div id="upcomingAppointments" class="appointments-list">
+                                <p class="no-appointments">No upcoming appointments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <div class="bottom-nav" id="bottomNav" style="display: none;">
+                    <div class="nav-item active" onclick="showScreen('homeScreen'); setActiveNav(this)">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </div>
+                    <div class="nav-item" onclick="startBooking(); setActiveNav(this)">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Book</span>
+                    </div>
+                    <div class="nav-item" onclick="showScreen('bookingsScreen'); setActiveNav(this)">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Bookings</span>
+                    </div>
+                    <div class="nav-item" onclick="showScreen('settingsScreen'); setActiveNav(this)">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Settings</span>
+                    </div>
+                </div>
+
+                <!-- Booking Page -->
+                <div id="bookingScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('homeScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="booking-content">
+                        <h2>Book an Appointment</h2>
+                        <div class="step-indicator">
+                            <div id="step1" class="step active">1</div>
+                            <div id="step2" class="step">2</div>
+                            <div id="step3" class="step">3</div>
+                        </div>
+                        
+                        <!-- Step 1: Select Appointment Type -->
+                        <div id="bookingStep1" class="booking-step">
+                            <h3>Select Appointment Type</h3>
+                            <div class="card" onclick="selectAppointmentType('general')">
+                                <div class="card-title">General Checkup</div>
+                                <div class="card-subtitle">Routine health examination</div>
+                            </div>
+                            <div class="card" onclick="selectAppointmentType('specialist')">
+                                <div class="card-title">Specialist Consultation</div>
+                                <div class="card-subtitle">Expert medical advice</div>
+                            </div>
+                            <div class="card" onclick="selectAppointmentType('emergency')">
+                                <div class="card-title">Emergency</div>
+                                <div class="card-subtitle">Urgent medical attention</div>
+                            </div>
+                            <button class="btn btn-large" onclick="nextBookingStep()" id="nextStep1Btn" disabled>
+                                <i class="fas fa-arrow-right"></i> Next
+                            </button>
+                        </div>
+                        
+                        <!-- Step 2: Select Date & Time -->
+                        <div id="bookingStep2" class="booking-step" style="display: none;">
+                            <h3>Select Date & Time</h3>
+                            <div class="calendar" id="calendar"></div>
+                            <h3 class="time-slots-title">Available Time Slots</h3>
+                            <div class="time-slots" id="timeSlots">
+                                <div class="time-slot" onclick="selectTimeSlot('09:00 AM')">09:00 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot('10:00 AM')">10:00 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot('11:00 AM')">11:00 AM</div>
+                                <div class="time-slot" onclick="selectTimeSlot('02:00 PM')">02:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot('03:00 PM')">03:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot('04:00 PM')">04:00 PM</div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-outline" onclick="previousBookingStep()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button class="btn" onclick="nextBookingStep()" id="nextStep2Btn" disabled>
+                                    <i class="fas fa-arrow-right"></i> Next
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Choose Doctor -->
+                        <div id="bookingStep3" class="booking-step" style="display: none;">
+                            <h3>Choose Doctor</h3>
+                            <div id="doctorList"></div>
+                            <div class="btn-group">
+                                <button class="btn btn-outline" onclick="previousBookingStep()">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button class="btn" onclick="confirmBooking()" id="nextStep3Btn" disabled>
+                                    <i class="fas fa-check"></i> Confirm
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation Page -->
+                <div id="confirmationScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('bookingScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="form-container">
+                        <h2>Appointment Summary</h2>
+                        <div class="booking-summary">
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Doctor:</span>
+                                <span class="booking-summary-value" id="confirmDoctor">-</span>
+                            </div>
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Specialty:</span>
+                                <span class="booking-summary-value" id="confirmSpecialty">-</span>
+                            </div>
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Date:</span>
+                                <span class="booking-summary-value" id="confirmDate">-</span>
+                            </div>
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Time:</span>
+                                <span class="booking-summary-value" id="confirmTime">-</span>
+                            </div>
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Type:</span>
+                                <span class="booking-summary-value" id="confirmType">-</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-large" onclick="proceedToPayment()">
+                            <i class="fas fa-check"></i> Confirm Booking
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="showScreen('bookingScreen')">
+                            <i class="fas fa-arrow-left"></i> Go Back
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Page -->
+                <div id="paymentScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('confirmationScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="form-container">
+                        <h2>Payment</h2>
+                        <p class="payment-subtitle">Demo payment only</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="paymentProgress"></div>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentOption('upi')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <div class="card-title">UPI</div>
+                                <div class="card-subtitle">Pay using UPI apps</div>
+                            </div>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentOption('card')">
+                            <i class="fas fa-credit-card"></i>
+                            <div>
+                                <div class="card-title">Card</div>
+                                <div class="card-subtitle">Credit or Debit Card</div>
+                            </div>
+                        </div>
+                        <div class="payment-option" onclick="selectPaymentOption('cash')">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div>
+                                <div class="card-title">Cash at Hospital</div>
+                                <div class="card-subtitle">Pay when you visit</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-large" onclick="processPayment()" id="confirmPaymentBtn" disabled>
+                            <i class="fas fa-lock"></i> Confirm Payment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Booking Success Screen -->
+                <div id="successScreen" class="screen">
+                    <div class="success-content">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>✅ Appointment Confirmed!</h2>
+                        <div class="booking-code" id="bookingCode">MI-2023-XXXX-XXXX</div>
+                        <div class="booking-summary">
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Doctor:</span>
+                                <span class="booking-summary-value" id="successDoctor">-</span>
+                            </div>
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Date:</span>
+                                <span class="booking-summary-value" id="successDate">-</span>
+                            </div>
+                            <div class="booking-summary-item">
+                                <span class="booking-summary-label">Time:</span>
+                                <span class="booking-summary-value" id="successTime">-</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-large" onclick="downloadConfirmation()">
+                            <i class="fas fa-download"></i> Download Confirmation
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="addToCalendar()">
+                            <i class="fas fa-calendar-plus"></i> Add to Calendar
+                        </button>
+                        <button class="btn btn-success btn-large" onclick="showScreen('homeScreen')">
+                            <i class="fas fa-home"></i> Back to Home
+                        </button>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                    </div>
+                </div>
+
+                <!-- My Bookings Screen -->
+                <div id="bookingsScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('homeScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="bookings-content">
+                        <h2>My Bookings</h2>
+                        <div id="bookingsList" class="bookings-list">
+                            <p class="no-bookings">No bookings found</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback & Usability Test Page -->
+                <div id="feedbackScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('homeScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="form-container">
+                        <h2>Feedback & Usability Test</h2>
+                        <h3>How was your experience?</h3>
+                        
+                        <div class="feedback-question">
+                            <p>1. Was the app easy to navigate?</p>
+                            <div class="feedback-option">
+                                <span class="feedback-face" onclick="selectFeedback(this, 1, 1)">😢</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 1, 2)">😕</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 1, 3)">😐</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 1, 4)">😊</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 1, 5)">😄</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-question">
+                            <p>2. Were the fonts readable?</p>
+                            <div class="feedback-option">
+                                <span class="feedback-face" onclick="selectFeedback(this, 2, 1)">😢</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 2, 2)">😕</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 2, 3)">😐</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 2, 4)">😊</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 2, 5)">😄</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-question">
+                            <p>3. Did you find the voice features helpful?</p>
+                            <div class="feedback-option">
+                                <span class="feedback-face" onclick="selectFeedback(this, 3, 1)">😢</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 3, 2)">😕</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 3, 3)">😐</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 3, 4)">😊</span>
+                                <span class="feedback-face" onclick="selectFeedback(this, 3, 5)">😄</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-success btn-large" onclick="submitFeedback()">
+                            <i class="fas fa-paper-plane"></i> Submit Feedback
+                        </button>
+                        <p id="feedbackThankYou" class="feedback-thank-you">Thank you for your feedback!</p>
+                    </div>
+                </div>
+
+                <!-- Settings / Elder Mode Page -->
+                <div id="settingsScreen" class="screen">
+                    <button class="back-button" onclick="showScreen('homeScreen')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="form-container">
+                        <h2>Settings</h2>
+                        <h3>Accessibility Settings</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-text-height"></i>
+                                <span>Elder Mode</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="elderModeToggle" onchange="toggleElderMode()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-microphone"></i>
+                                <span>Voice Assistant</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="voiceAssistantToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notificationsToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <button class="btn btn-secondary btn-large" onclick="deleteData()">
+                            <i class="fas fa-trash"></i> Delete Data
+                        </button>
+                        <button class="btn btn-large" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Modal -->
+            <div id="voiceModal" class="voice-modal">
+                <div class="voice-modal-content">
+                    <div class="voice-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="voice-text" id="voiceText">Listening...</div>
+                    <button class="close-voice-modal" onclick="closeVoiceModal()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Notification -->
+            <div id="notification" class="notification">
+                <span id="notificationText"></span>
+            </div>
+
+            <!-- Swipe Hint -->
+            <div class="swipe-hint" id="swipeHint" style="display: none;">
+                <i class="fas fa-hand-point-up"></i>
+                <span>Swipe to navigate</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
